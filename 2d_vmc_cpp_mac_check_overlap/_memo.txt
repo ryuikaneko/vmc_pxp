@@ -1,0 +1,4 @@
+mpicxx -O3 -std=c++17 pxp_basis.cpp -o pxp_basis
+mkdir -p scratch6
+./pxp_basis 6 scratch6
+python scan_ff_overlap_L6.py scratch6
