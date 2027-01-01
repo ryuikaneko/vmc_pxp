@@ -1,0 +1,30 @@
+module swap PrgEnv-cray/8.3.3 PrgEnv-gnu/8.3.3
+CC --version
+make
+
+
+#qsub -V -v L=4,POINT=all submit_series_kugui.pbs
+#
+#qsub -V -v L=4,SUB=1 submit_scratch_kugui.pbs
+#qsub -V -v L=4,SUB=1,POINT=all submit_z220_series.pbs
+#
+#qsub -V -v L=4,SUB=2,DELTA=0.01 submit_scratch_kugui.pbs
+#qsub -V -v L=4,SUB=2,POINT=all submit_z220_series.pbs
+
+
+jid=$(env -u L -u SUB -u DELTA qsub -V -q F4cpu \
+  -l select=2:ncpus=128:mpiprocs=64:ompthreads=1 \
+  -l walltime=23:59:00 -v L=14,SUB=1 \
+  submit_scratch_kugui.pbs) &&
+env -u L -u SUB -u POINT -u DAT -u START_PREFIX -u SERIES_OUT \
+  qsub -V -q F4cpu \
+  -l select=2:ncpus=128:mpiprocs=64:ompthreads=1 \
+  -l walltime=23:59:00 -W "depend=afterok:$jid" \
+  -v "L=14,SUB=1,POINT=all,START_PREFIX=z220_${jid%%.*}" \
+  submit_z220_series.pbs
+
+# source "$HOME/venvs/uv-postproc/bin/activate"
+
+#python3 collect_series.py series_out --out export --pack --require-complete
+python3 collect_series.py series_out_z220_1sub --out export --pack --require-complete
+python3 plot_series.py export/convergence.csv --out export/convergence.pdf

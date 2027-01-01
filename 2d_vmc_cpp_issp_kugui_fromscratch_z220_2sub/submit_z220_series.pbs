@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+#PBS -N pxp_z220_series
+#PBS -q F1cpu
+#PBS -l select=1:ncpus=128:mpiprocs=128:ompthreads=1
+#PBS -l walltime=23:59:00
+#PBS -j oe
+set -euo pipefail
+cd "$PBS_O_WORKDIR"
+module load cray-pals/1.2.11
+launcher=$(command -v mpiexec)
+case "$launcher" in /opt/cray/pe/pals/*/bin/mpiexec) ;; *) echo "Not the Cray PALS launcher: $launcher" >&2; exit 1;; esac
+echo "$launcher"
+export SUB=${SUB:-1}
+extra=()
+if [[ -n ${START_PREFIX:-} ]]; then extra+=(--start-prefix "$START_PREFIX"); fi
+exec bash ./relax_z220_series.sh "${DAT:-$PWD/scratch_dat}" --L "${L:?set L}" \
+  --out "${SERIES_OUT:-series_out_z220_${SUB}sub}" --point "${POINT:-all}" "${extra[@]}"

@@ -1,0 +1,7 @@
+N=16, Kasteleyn/projective parameters=64, initializer residual=0.000000e+00, restart_completed=0, initial_noise=0.000000e+00
+Kasteleyn-kernel sigma_min=2.000000e+00; symmetry residuals Tx^2=0.000000e+00, TxTy=0.000000e+00
+VMC total energy=-8.288250624190 +/- 7.142912589031e-04; energy density=-5.180156640119e-01; acc=0.400
+V-score=2.126e-02 +/- 2.256e-04 (E_inf=0)
+CDW: <2D/N>=6.445e-04 +/- 3.026e-03, <(2D/N)^2>=1.850e-01 +/- 5.223e-04, m_rms=4.302e-01 +/- 6.071e-04
+final projective symmetry residuals: Tx=0.000e+00, Ty=0.000e+00
+saved under: "/work/k0031/k003123/20261229_1_vmc_pxp/2d_vmc_cpp_issp_kugui_fromscratch_z220_2sub/series_out_z220_2sub/L4/.attempt_00006000_1a8bNjP2/Lx4_Ly4_jx1_jn0_jp0"

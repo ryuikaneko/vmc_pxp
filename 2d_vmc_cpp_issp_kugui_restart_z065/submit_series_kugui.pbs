@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+#PBS -N pxp_series
+#PBS -q F1cpu
+#PBS -l select=1:ncpus=128:mpiprocs=128:ompthreads=1
+#PBS -l walltime=23:59:00
+#PBS -j oe
+set -euo pipefail
+cd "$PBS_O_WORKDIR"
+
+module load cray-pals/1.2.11
+command -v mpiexec
+
+#exec bash ./relax_series.sh "${DAT:-$PWD/2d_vmc_cpp_issp_ohtaka_restart/dat}" --L "${L:?}" --out "${SERIES_OUT:-series_out}" --point "${POINT:-next}"
+exec bash ./relax_series.sh "${DAT:-$PWD/../_2d_vmc_cpp_issp_ohtaka_restart/dat}" --L "${L:?}" --out "${SERIES_OUT:-series_out}" --point "${POINT:-next}"

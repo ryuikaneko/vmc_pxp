@@ -1,0 +1,26 @@
+/home/k0031/k003123/.bashrc: line 32: tmux: command not found
+/opt/cray/pe/pals/1.2.11/bin/mpiexec
+L=14: restart from dat62_checkpoint.csv, average from dat62_parameters.csv
+Measurement points: 6184 6384 6584 6784 6984 7184 7384 7584 7784 7984 8184
+L=14 point 0/10 at 6184; log: /work/k0031/k003123/20261229_1_vmc_pxp/2d_vmc_cpp_issp_kugui_restart_z065/series_out/L14/.attempt_00006184_sJl6YpjQ/job.log
+L=14, 6184: E/N=-0.51141498577598854 V=0.0057742835587880782 m²=0.17263513961467938
+L=14 point 1/10 at 6384; log: /work/k0031/k003123/20261229_1_vmc_pxp/2d_vmc_cpp_issp_kugui_restart_z065/series_out/L14/.attempt_00006384_o9fwIF7p/job.log
+L=14, 6384: E/N=-0.51140490924149284 V=0.0056287932133855471 m²=0.17289327485618039
+L=14 point 2/10 at 6584; log: /work/k0031/k003123/20261229_1_vmc_pxp/2d_vmc_cpp_issp_kugui_restart_z065/series_out/L14/.attempt_00006584_4kKKFfra/job.log
+L=14, 6584: E/N=-0.51141456797731744 V=0.0054836370929250301 m²=0.17237564233083286
+L=14 point 3/10 at 6784; log: /work/k0031/k003123/20261229_1_vmc_pxp/2d_vmc_cpp_issp_kugui_restart_z065/series_out/L14/.attempt_00006784_QXvB8IEP/job.log
+L=14, 6784: E/N=-0.51139961004354939 V=0.0056758368154400402 m²=0.17290921670007336
+L=14 point 4/10 at 6984; log: /work/k0031/k003123/20261229_1_vmc_pxp/2d_vmc_cpp_issp_kugui_restart_z065/series_out/L14/.attempt_00006984_Fkq5qJBs/job.log
+L=14, 6984: E/N=-0.51141751219404052 V=0.0053717904795752046 m²=0.17279108965014636
+L=14 point 5/10 at 7184; log: /work/k0031/k003123/20261229_1_vmc_pxp/2d_vmc_cpp_issp_kugui_restart_z065/series_out/L14/.attempt_00007184_2qiPonhK/job.log
+L=14, 7184: E/N=-0.51141334541426797 V=0.0057897469313468444 m²=0.17269081506566328
+L=14 point 6/10 at 7384; log: /work/k0031/k003123/20261229_1_vmc_pxp/2d_vmc_cpp_issp_kugui_restart_z065/series_out/L14/.attempt_00007384_aWpe4dVb/job.log
+L=14, 7384: E/N=-0.5114012446406262 V=0.0057797936741940297 m²=0.17241412015420068
+L=14 point 7/10 at 7584; log: /work/k0031/k003123/20261229_1_vmc_pxp/2d_vmc_cpp_issp_kugui_restart_z065/series_out/L14/.attempt_00007584_TaLmThWi/job.log
+L=14, 7584: E/N=-0.51140846781748572 V=0.0063204458771062445 m²=0.17260483607904331
+L=14 point 8/10 at 7784; log: /work/k0031/k003123/20261229_1_vmc_pxp/2d_vmc_cpp_issp_kugui_restart_z065/series_out/L14/.attempt_00007784_hxfdhInu/job.log
+L=14, 7784: E/N=-0.51141039152378276 V=0.0060383706541240643 m²=0.17288247969189324
+L=14 point 9/10 at 7984; log: /work/k0031/k003123/20261229_1_vmc_pxp/2d_vmc_cpp_issp_kugui_restart_z065/series_out/L14/.attempt_00007984_QItWTNhi/job.log
+L=14, 7984: E/N=-0.51141268529860384 V=0.0055703148849044334 m²=0.17272817081831193
+L=14 point 10/10 at 8184; log: /work/k0031/k003123/20261229_1_vmc_pxp/2d_vmc_cpp_issp_kugui_restart_z065/series_out/L14/.attempt_00008184_nrHvFPRv/job.log
+L=14, 8184: E/N=-0.51141906883435939 V=0.0054525748810506612 m²=0.17256108853976918

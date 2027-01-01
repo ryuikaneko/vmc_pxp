@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+#PBS -N pxp_z220
+#PBS -q F1cpu
+#PBS -l select=1:ncpus=128:mpiprocs=128:ompthreads=1
+#PBS -l walltime=23:59:00
+#PBS -j oe
+set -euo pipefail
+cd "$PBS_O_WORKDIR"
+module load cray-pals/1.2.11
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+
+extra=()
+if [[ ${SUB:-1} == 2 ]]; then
+  extra=(--checkerboard --z-stagger "${DELTA:?set DELTA}")
+fi
+mpiexec -n "$(wc -l < "$PBS_NODEFILE")" ./code_vmc_2d_cdw \
+  --Lx "${L:?set L}" --Ly "$L" --jx 1 --jn 0 --jp 0 --z 2.2 \
+  --iterations 6000 --average-iterations 100 --learning-rate 0.03 \
+  --opt-samples 10240 --final-samples 204800 --opt-burn 500 --final-burn 2000 \
+  --initial-noise 0 --seed "${SEED:-12345}" --ed-max-sites 0 \
+  --checkpoint-every 100 --snapshot-every 100 \
+  --output-root scratch_dat --output-prefix "z220_${PBS_JOBID%%.*}" \
+  --verbose "${extra[@]}"

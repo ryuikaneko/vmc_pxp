@@ -1,0 +1,28 @@
+{
+  "L": 14,
+  "start": 6184,
+  "ticks": [
+    6184,
+    6384,
+    6584,
+    6784,
+    6984,
+    7184,
+    7384,
+    7584,
+    7784,
+    7984,
+    8184
+  ],
+  "checkpoint": "/work/k0031/k003123/20261229_1_vmc_pxp/_2d_vmc_cpp_issp_ohtaka_restart/dat/Lx14_Ly14_jx1_jn0_jp0/dat62_checkpoint.csv",
+  "baseline_average": "/work/k0031/k003123/20261229_1_vmc_pxp/_2d_vmc_cpp_issp_ohtaka_restart/dat/Lx14_Ly14_jx1_jn0_jp0/dat62_parameters.csv",
+  "lattice_dir": "Lx14_Ly14_jx1_jn0_jp0",
+  "settings": {
+    "SEED": "12345",
+    "OPT_SAMPLES": "10240",
+    "FINAL_SAMPLES": "204800",
+    "OPT_BURN": "500",
+    "FINAL_BURN": "2000",
+    "LR": "0.03"
+  }
+}

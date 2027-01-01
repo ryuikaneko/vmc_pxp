@@ -1,0 +1,31 @@
+{
+  "L": 6,
+  "start": 6000,
+  "ticks": [
+    6000,
+    6200,
+    6400,
+    6600,
+    6800,
+    7000,
+    7200,
+    7400,
+    7600,
+    7800,
+    8000
+  ],
+  "checkpoint": "/work/k0031/k003123/20261229_1_vmc_pxp/2d_vmc_cpp_issp_kugui_fromscratch_z220/scratch_dat/Lx6_Ly6_jx1_jn0_jp0/z220_996621_checkpoint.csv",
+  "baseline_average": "/work/k0031/k003123/20261229_1_vmc_pxp/2d_vmc_cpp_issp_kugui_fromscratch_z220/scratch_dat/Lx6_Ly6_jx1_jn0_jp0/z220_996621_parameters.csv",
+  "lattice_dir": "Lx6_Ly6_jx1_jn0_jp0",
+  "settings": {
+    "SEED": "12345",
+    "OPT_SAMPLES": "10240",
+    "FINAL_SAMPLES": "204800",
+    "OPT_BURN": "500",
+    "FINAL_BURN": "2000",
+    "SUB": "1",
+    "Z": "2.2",
+    "MPI_RANKS": "128",
+    "LR": "0.03"
+  }
+}

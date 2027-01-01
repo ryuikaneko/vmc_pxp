@@ -1,0 +1,19 @@
+module swap PrgEnv-cray/8.3.3 PrgEnv-gnu/8.3.3
+CC --version
+make
+
+
+qsub -V -v L=4,POINT=all submit_series_kugui.pbs
+
+
+env -u POINT qsub -V -q F4cpu \
+  -l select=2:ncpus=128:mpiprocs=64:ompthreads=1 \
+  -l walltime=23:59:00 \
+  -v L=14,POINT=all,SERIES_OUT=series_out \
+  submit_series_kugui.pbs
+
+
+# source "$HOME/venvs/uv-postproc/bin/activate"
+
+python3 collect_series.py series_out --out export --pack --require-complete
+python3 plot_series.py export/convergence.csv --out export/convergence.pdf

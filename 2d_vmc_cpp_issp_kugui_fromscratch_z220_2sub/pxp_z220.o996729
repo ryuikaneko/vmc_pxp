@@ -1,0 +1,14 @@
+/home/k0031/k003123/.bashrc: line 32: tmux: command not found
+rank 32: std::bad_alloc
+MPICH ERROR [Rank 32] [job id cbaba037-9ef4-4617-9041-c713dc7ec0cb] [Wed Dec 30 01:45:38 2026] [cpu083] - Abort(1) (rank 32 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 32
+
+aborting job:
+application called MPI_Abort(MPI_COMM_WORLD, 1) - process 32
+cpu083: rank 32 exited with code 255
+rank 89: std::bad_alloc
+MPICH ERROR [Rank 89] [job id cbaba037-9ef4-4617-9041-c713dc7ec0cb] [Wed Dec 30 01:45:41 2026] [cpu088] - Abort(1) (rank 89 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 89
+
+aborting job:
+application called MPI_Abort(MPI_COMM_WORLD, 1) - process 89
+cpu088: rank 104 died from signal 15
+cpu083: rank 41 died from signal 9
