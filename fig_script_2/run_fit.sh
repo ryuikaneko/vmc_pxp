@@ -16,8 +16,14 @@ python ${PROG}
 done
 
 
+#python code_fit_2d.py \
+# --root ../ \
+# --ed-file ../2d_ed_python/dat_2d_summary.csv
+
 python code_fit_2d.py \
- --root ../ \
+ --z065 ../2d_vmc_cpp_issp_kugui_restart_z065/export/convergence.csv \
+ --z220-1sub ../2d_vmc_cpp_issp_kugui_fromscratch_z220/export/convergence.csv \
+ --z220-2sub ../2d_vmc_cpp_issp_kugui_fromscratch_z220_2sub/export/convergence.csv \
  --ed-file ../2d_ed_python/dat_2d_summary.csv
 
 python3 code_series_2d.py \
