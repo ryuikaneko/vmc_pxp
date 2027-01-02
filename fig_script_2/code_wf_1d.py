@@ -13,10 +13,11 @@ plt.rcParams.update(
         "axes.labelsize": 24,
         "xtick.labelsize": 24,
         "ytick.labelsize": 24,
-        "legend.fontsize": 24,
+        "legend.fontsize": 20,
         "axes.linewidth": 1.8,
         "lines.linewidth": 3.0,
-        "lines.markersize": 14,
+        "lines.markersize": 12,
+        "pdf.fonttype": 42,
     }
 )
 
@@ -186,7 +187,7 @@ def plot_pairing_parameters(labels, theta_initial, theta_optimized, output):
 
     channels = [
         ((0, 0), r"$f^{\!\uparrow\!\!\!,\!\!\!\uparrow}$"),
-        ((0, 1), "Pairing parameters\n" + r"$f^{\!\uparrow\!\!\!,\!\!\!\downarrow}$"),
+        ((0, 1), r"$f^{\!\uparrow\!\!\!,\!\!\!\downarrow}$"),
         ((1, 1), r"$f^{\!\downarrow\!\!\!,\!\!\!\downarrow}$"),
     ]
     panel_labels = ["(a)", "(b)", "(c)"]
@@ -197,8 +198,7 @@ def plot_pairing_parameters(labels, theta_initial, theta_optimized, output):
     fig, axes = plt.subplots(
         3,
         1,
-#        figsize=(10, 10),
-        figsize=(13, 10),
+        figsize=(13, 6.0),
         sharex=True,
         gridspec_kw={"hspace": 0.0},
     )
@@ -237,8 +237,8 @@ def plot_pairing_parameters(labels, theta_initial, theta_optimized, output):
                 marker="s",
                 markerfacecolor="none",
                 markeredgecolor="gray",
-                markeredgewidth=2.5,
-                linewidth=2.5,
+                markeredgewidth=3.0,
+                linewidth=3.0,
                 label="initial",
             )
             ax.plot(
@@ -248,8 +248,8 @@ def plot_pairing_parameters(labels, theta_initial, theta_optimized, output):
                 marker="o",
                 markerfacecolor="none",
                 markeredgecolor="red",
-                markeredgewidth=4.0,
-                linewidth=4.0,
+                markeredgewidth=3.0,
+                linewidth=3.0,
                 label="optimized",
             )
             ax.axhline(0.0, color="black", linewidth=1.0, alpha=0.5)
@@ -267,11 +267,7 @@ def plot_pairing_parameters(labels, theta_initial, theta_optimized, output):
             y_padding = 0.25 * y_span
             ax.set_ylim(y_min - y_padding, y_max + y_padding)
 
-#        ax.set_ylabel(ylabel)
-        if channel == (0, 1):
-            ax.set_ylabel(ylabel, linespacing=1.5)
-        else:
-            ax.set_ylabel(ylabel)
+        ax.set_ylabel(ylabel)
 
         ax.set_xlim(-0.25, 8.25)
         ax.set_xticks(np.arange(0, 9, dtype=int))
@@ -281,9 +277,9 @@ def plot_pairing_parameters(labels, theta_initial, theta_optimized, output):
             direction="in",
             top=True,
             right=True,
-            length=8,
-            width=1.8,
-            pad=8,
+            length=4,
+            width=1.2,
+            pad=4,
         )
         ax.grid(axis="x", alpha=0.25)
         ax.text(
@@ -291,9 +287,10 @@ def plot_pairing_parameters(labels, theta_initial, theta_optimized, output):
             0.25,
             panel_label,
             transform=ax.transAxes,
+            bbox=dict(boxstyle="square,pad=0.10", facecolor="white", edgecolor="none"),
             ha="left",
             va="top",
-            fontsize=28,
+            fontsize=24,
         )
 
     # With hspace=0, suppress duplicated x tick labels at the joined borders.
@@ -311,6 +308,10 @@ def plot_pairing_parameters(labels, theta_initial, theta_optimized, output):
         labelspacing=0.35,
     )
 
+    fig.subplots_adjust(left=.19, right=.97, bottom=.12, top=.97)
+    fig.align_ylabels(axes)
+#    fig.supylabel("Pairing parameters", x=.025)
+    fig.supylabel("Pairing parameters", x=.025, fontsize=24)
     output.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output, bbox_inches="tight")
     plt.close(fig)
@@ -412,23 +413,22 @@ def main():
                 ]
             )
     # Keep only the former upper-right panel: probability versus exact-state rank.
-    fig, ax = plt.subplots(figsize=(12, 5), constrained_layout=True)
-#    fig, ax = plt.subplots(figsize=(10, 5), constrained_layout=True)
-#    fig, ax = plt.subplots(figsize=(8, 6), constrained_layout=True)
-#    fig, ax = plt.subplots(figsize=(9, 6.75), constrained_layout=True)
-#    fig, ax = plt.subplots(figsize=(10, 7.5), constrained_layout=True)
+#    fig, ax = plt.subplots(figsize=(13, 4.9), constrained_layout=True)
+    fig, ax = plt.subplots(figsize=(13, 4.0), constrained_layout=True)
     #    colors = ["tab:blue", "tab:orange", "black"]
     colors = ["gray", "red", "black"]
     names = ["initial", "optimized", "exact"]
-    linewidths = [2.5, 4.5, 1.5]  # initial, optimized, exact
+    linewidths = [4.0, 6.0, 2.6]  # initial, optimized, exact
+    linestyles = ["-", "-", "--"]
     floor = np.finfo(float).tiny
-    for y, c, n, lw in zip(probs, colors, names, linewidths):
+    for y, c, n, lw, ls in zip(probs, colors, names, linewidths, linestyles):
         ax.semilogy(
             rank,
             np.maximum(y[order], floor),
             color=c,
             label=n,
             linewidth=lw,
+            linestyle=ls,
         )
 
     ax.set(
@@ -442,9 +442,9 @@ def main():
         direction="in",
         top=True,
         right=True,
-        length=8,
-        width=1.8,
-        pad=8,
+        length=4,
+        width=1.2,
+        pad=4,
     )
     ax.grid(alpha=0.25)
     ax.legend(

@@ -31,11 +31,10 @@ def main():
         p.error("no data")
 #    plt.rcParams.update({"axes.linewidth":1.2,"pdf.fonttype":42})
     plt.rcParams.update({
-        "font.size": 24, "legend.fontsize": 17, "axes.linewidth": 1.8,
-        "lines.linewidth": 2.2, "lines.markersize": 12, "pdf.fonttype": 42,
+        "font.size": 24, "legend.fontsize": 20, "axes.linewidth": 1.8,
+        "lines.linewidth": 3.0, "lines.markersize": 12, "pdf.fonttype": 42,
     })
-#    fig,axes=plt.subplots(2,1,figsize=(9.0,3.1),sharex=True,
-    fig,axes=plt.subplots(2,1,figsize=(13.0,6.0),sharex=True,
+    fig,axes=plt.subplots(2,1,figsize=(13.0,5.7),sharex=True,
                          gridspec_kw={"hspace":0})
     for j,(L,records) in enumerate(sorted(groups.items())):
         records.sort(key=lambda r:int(r["index"]))
@@ -61,7 +60,7 @@ def main():
 #            ax.errorbar(np.array(x)[valid],np.array(y)[valid],yerr=dy[valid],
 #                        ls="none",color=color,lw=1.5,capsize=2.25)
             ax.errorbar(np.array(x)[valid],np.array(y)[valid],yerr=dy[valid],
-                        ls="none",color=color,lw=3,capsize=4.5)
+                        ls="none",color=color,elinewidth=3,capsize=4.5,capthick=3)
             ax.set_ylabel(ylabel)
             ax.grid(alpha=.25)
             ax.set_ylim(*ylim)
@@ -70,22 +69,21 @@ def main():
     for i,ax in enumerate(axes):
         ax.tick_params(direction="in",top=True,right=True,length=4,width=1.2,
                        pad=4,labelbottom=(i==len(axes)-1))
-        ax.text(0.010, (0.72, 0.85)[i], ("(a)", "(b)")[i],
+        ax.text(0.010, (0.75, 0.90)[i], ("(a)", "(b)")[i],
             transform=ax.transAxes, ha="left", va="top",
-            fontsize=24, zorder=10)
+            fontsize=24, zorder=10,
+            bbox=dict(boxstyle="square,pad=0.10", facecolor="white", edgecolor="none"))
     if not a.absolute:
         axes[-1].set_xlim(-150, 2150)
     fig.align_ylabels(axes)
     axes[-1].set_xlabel("SR iteration" if a.absolute else "Additional iterations")
     handles,labels=axes[0].get_legend_handles_labels()
     ncol=min(len(labels),6)
-    nrows=(len(labels)+ncol-1)//ncol
-    fig.subplots_adjust(left=.12,right=.98,bottom=.16,top=.88-.055*(nrows-1),
-                        hspace=0)
-#    fig.legend(handles,labels,loc="upper center",bbox_to_anchor=(.55,.85),
-#               ncol=ncol,fontsize=8,columnspacing=1.5,frameon=True,facecolor="white",edgecolor="none",framealpha=1)
-    fig.legend(handles,labels,loc="upper center",bbox_to_anchor=(.55,.88),
-               ncol=ncol,fontsize=20,columnspacing=1.5,frameon=True,facecolor="white",edgecolor="none",framealpha=1)
+    fig.subplots_adjust(left=.12,right=.98,bottom=.17,top=.96,hspace=0)
+    axes[0].legend(handles, labels, loc="upper center", bbox_to_anchor=(.5,.99),
+                   ncol=ncol, fontsize=24, columnspacing=.9, handletextpad=.45,
+                   handlelength=1.35, borderaxespad=.15, borderpad=.22,
+                   frameon=True, facecolor="white", edgecolor="none", framealpha=1)
     a.out.parent.mkdir(parents=True,exist_ok=True)
     fig.savefig(a.out,bbox_inches="tight",pad_inches=.04)
     plt.close(fig)

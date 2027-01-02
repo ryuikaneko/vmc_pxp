@@ -62,10 +62,11 @@ plt.rcParams.update(
         "axes.labelsize": 24,
         "xtick.labelsize": 24,
         "ytick.labelsize": 24,
-        "legend.fontsize": 24,
+        "legend.fontsize": 20,
         "axes.linewidth": 1.8,
         "lines.linewidth": 3.0,
-        "lines.markersize": 14,
+        "lines.markersize": 12,
+        "pdf.fonttype": 42,
     }
 )
 
@@ -75,7 +76,7 @@ ENERGY_OFFSET = -0.60356
 ENERGY_SCALE = 1.0e-6
 
 Y_LABELS = {
-    "energy_density": "Energy density",
+    "energy_density": "Energy\ndensity",
     "longitudinal_magnetization": "Longitudinal\nmagnetization",
     "v_score": "V-score",
 }
@@ -187,8 +188,7 @@ def plot_combined_observables(rows, columns, output_file, ed_data):
     names = ("energy_density", "longitudinal_magnetization", "v_score")
     letters = ("(a)", "(b)", "(c)")
     fig, axes = plt.subplots(
-#        3, 1, figsize=(10.0, 8.5), sharex=True,
-        3, 1, figsize=(13.0, 8.5), sharex=True,
+        3, 1, figsize=(13.0, 6.15), sharex=True,
         gridspec_kw={"hspace": 0.0},
     )
     for i, (ax, name, letter) in enumerate(zip(axes, names, letters)):
@@ -210,31 +210,32 @@ def plot_combined_observables(rows, columns, output_file, ed_data):
         errors = [item[2] for item in data]
         if all(e is not None and e > 0.0 for e in errors):
             ax.errorbar(
-                x, y, yerr=np.asarray(errors), fmt="o-", markersize=14,
+                x, y, yerr=np.asarray(errors), fmt="o-", markersize=12,
                 markerfacecolor="none", markeredgewidth=3.0, color="red",
-                ecolor="red", capsize=7, capthick=2.0, elinewidth=3.0,
+                ecolor="red", capsize=4.5, capthick=3.0, elinewidth=3.0,
                 label="VMC",
             )
         else:
             ax.plot(
-                x, y, "o-", markersize=14, markerfacecolor="none",
+                x, y, "o-", markersize=12, markerfacecolor="none",
                 markeredgewidth=3.0, color="red", label="VMC",
             )
         if name in ed_data:
             ed_x, ed_y = ed_data[name]
             ax.plot(
-                ed_x, ed_y, "s--", markersize=14, markerfacecolor="none",
+                ed_x, ed_y, "s--", markersize=12, markerfacecolor="none",
                 markeredgewidth=3.0, color="black", label="ED",
             )
-        ax.set_ylabel(Y_LABELS[name])
+        ax.set_ylabel(Y_LABELS[name], fontsize=20, labelpad=10)
         ax.set_xlim(X_MIN, X_MAX)
         if name == "energy_density":
             ax.set_ylim(
 #                ENERGY_OFFSET - 2.25 * ENERGY_SCALE,
 #                ENERGY_OFFSET - 0.25 * ENERGY_SCALE,
-                ENERGY_OFFSET - 2.25 * ENERGY_SCALE,
-                ENERGY_OFFSET + 0.25 * ENERGY_SCALE,
+                ENERGY_OFFSET - 2.35 * ENERGY_SCALE,
+                ENERGY_OFFSET + 0.35 * ENERGY_SCALE,
             )
+            ax.set_yticks(ENERGY_OFFSET + ENERGY_SCALE * np.array([-2, -1, 0]))
             ax.yaxis.set_major_formatter(FuncFormatter(
                 lambda value, position:
                 f"{(value - ENERGY_OFFSET) / ENERGY_SCALE:g}"
@@ -246,12 +247,14 @@ def plot_combined_observables(rows, columns, output_file, ed_data):
             )
         elif name == "longitudinal_magnetization":
 #            ax.set_ylim(0.598, 0.618)
-            ax.set_ylim(0.598, 0.622)
+            ax.set_ylim(0.596, 0.624)
+            ax.set_yticks([0.60, 0.61, 0.62])
             formatter = ScalarFormatter(useOffset=False)
             formatter.set_scientific(False)
             ax.yaxis.set_major_formatter(formatter)
         else:
             ax.set_ylim(-0.5e-10, 10.5e-10)
+            ax.set_yticks([0, 3e-10, 6e-10, 9e-10])
             ax.yaxis.set_major_formatter(FuncFormatter(
                 lambda value, position: f"{value / 1.0e-10:g}"
             ))
@@ -262,23 +265,24 @@ def plot_combined_observables(rows, columns, output_file, ed_data):
             )
         ax.text(
             0.035, 0.08, letter, transform=ax.transAxes,
-            ha="left", va="bottom", fontweight="normal", fontsize=28,
+            ha="left", va="bottom", fontweight="normal", fontsize=24,
+            bbox=dict(boxstyle="square,pad=0.10", facecolor="white", edgecolor="none"),
         )
         ax.tick_params(
             axis="both", which="both", direction="in", top=True, right=True,
-            length=8, width=1.8, pad=8, labelbottom=(i == 2),
+            length=4, width=1.2, pad=4, labelbottom=(i == 2),
         )
         ax.grid(alpha=0.25)
-        if i == 1:
-            ax.legend(
-                frameon=True, facecolor="white", edgecolor="none",
-                framealpha=1.0, borderpad=0.35, handletextpad=0.5,
-                labelspacing=0.35, loc="best",
-            )
     axes[-1].set_xlabel(r"$1/L$")
     fig.subplots_adjust(
-        left=0.20, right=0.97, bottom=0.08, top=0.98, hspace=0.0
+        left=0.15, right=0.97, bottom=0.12, top=0.97, hspace=0.0
     )
+    fig.align_ylabels(axes)
+    handles, labels = axes[0].get_legend_handles_labels()
+    axes[1].legend(handles, labels, loc="upper right", ncol=len(labels),
+                   frameon=True, facecolor="white", edgecolor="none",
+                   framealpha=1, borderpad=0.20, borderaxespad=0.30,
+                   handletextpad=0.45, columnspacing=0.9)
     fig.savefig(output_file, dpi=180, bbox_inches="tight")
     plt.close(fig)
     return True

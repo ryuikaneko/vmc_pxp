@@ -171,15 +171,15 @@ def plotted(row, name, rms):
 
 def plot(ed, series, output, rms, x_max):
     plt.rcParams.update({
-        "font.size": 24, "legend.fontsize": 17, "axes.linewidth": 1.8,
-        "lines.linewidth": 2.2, "lines.markersize": 12, "pdf.fonttype": 42,
+        "font.size": 24, "legend.fontsize": 20, "axes.linewidth": 1.8,
+        "lines.linewidth": 3.0, "lines.markersize": 12, "pdf.fonttype": 42,
     })
-#    labels = ("Energy density", "Longitudinal\nmagnetization", "V-score",
+#    labels = ("Energy\ndensity", "Longitudinal\nmagnetization", "V-score",
 #              r"$m_{\mathrm{CDW}}$" if rms else r"$m_{\mathrm{CDW}}^2$")
-    labels = ("Energy density", "Longitudinal\nmagnetization", "V-score",
+    labels = ("Energy\ndensity", "Longitudinal\nmagnetization", "V-score",
               "Checkerboard\nmagnetization" if rms else r"$m_{\mathrm{CDW}}^2$")
-    fig, axes = plt.subplots(4, 1, figsize=(13, 10.7), sharex=True,
-                             gridspec_kw={"hspace": 0})
+    fig, axes = plt.subplots(4, 1, figsize=(13, 8.6), sharex=True,
+                             gridspec_kw={"hspace": 0.0})
     handles = {}
     for idx, (ax, name, ylabel) in enumerate(zip(axes, OBS, labels)):
         for dataset, label, color, marker, style in [
@@ -195,38 +195,50 @@ def plot(ed, series, output, rms, x_max):
             if any(e is not None for e in dy):
                 handle = ax.errorbar(x, y, yerr=[math.nan if e is None else e for e in dy],
                                      marker=marker, linestyle=style, color=color,
-                                     mfc="none", mew=2.2, capsize=5, elinewidth=1.7)
+                                     mfc="none", mew=3, capsize=4.5, capthick=3, elinewidth=3)
             else:
                 handle, = ax.plot(x, y, marker=marker, linestyle=style, color=color,
-                                  mfc="none", mew=2.2)
+                                  mfc="none", mew=3)
             handles.setdefault(label, handle)
-        ax.set_ylabel(ylabel, fontsize=21)
+        ax.set_ylabel(ylabel, fontsize=19, labelpad=10)
         ax.set_xlim(0, x_max)
         ax.margins(y=0.16)
         ax.yaxis.set_major_locator(MaxNLocator(nbins=5, prune="both"))
         fmt = ScalarFormatter(useOffset=False, useMathText=True)
         fmt.set_powerlimits((-3, 3))
         ax.yaxis.set_major_formatter(fmt)
-        ax.text(.035, .08, f"({chr(97+idx)})", transform=ax.transAxes, fontsize=26)
-        ax.tick_params(direction="in", top=True, right=True, length=8, width=1.8,
-                       pad=8, labelbottom=(idx == 3))
+        ax.text(.035, .08, f"({chr(97+idx)})", transform=ax.transAxes, fontsize=24,
+                bbox=dict(boxstyle="square,pad=0.10", facecolor="white", edgecolor="none"))
+        ax.tick_params(direction="in", top=True, right=True, length=4, width=1.2,
+                       pad=4, labelsize=22, labelbottom=(idx == 3))
         ax.grid(alpha=.25)
     axes[-1].set_xlabel(r"$1/L$")
     order = [k for k in ("ED", *(item[0] for item in SERIES)) if k in handles]
-    fig.subplots_adjust(left=.20, right=.97, bottom=.09, top=.95)
+    fig.subplots_adjust(left=.17, right=.97, bottom=.10, top=.96, hspace=.17)
+    fig.align_ylabels(axes)
     ax_energy = axes[0]
     legend = ax_energy.legend([handles[k] for k in order], order, loc="upper center",
-#                              ncol=len(order), fontsize=15, handlelength=1.7,
-                              ncol=len(order), fontsize=16, handlelength=1.7,
-                              columnspacing=1.2, bbox_to_anchor=(.5, .99),
+                              ncol=len(order), fontsize=18, handlelength=1.35, handletextpad=.5,
+                              columnspacing=.75, bbox_to_anchor=(.5, .99),
                               frameon=True, facecolor="white", edgecolor="none",
                               framealpha=1)
-    # Reserve space above the data and error bars for the in-panel legend.
+    # Reserve only the extra y headroom needed for the in-panel legend.
     fig.canvas.draw()
     legend_bottom = legend.get_window_extent(fig.canvas.get_renderer()).y0
-    clear_fraction = (legend_bottom - ax_energy.bbox.y0) / ax_energy.bbox.height - .03
+    clear_fraction = (legend_bottom - ax_energy.bbox.y0) / ax_energy.bbox.height - .035
     ymin, ymax = ax_energy.get_ylim()
-    ax_energy.set_ylim(ymin, ymin + (ymax - ymin) / clear_fraction)
+    if 0 < clear_fraction < 1:
+        ax_energy.set_ylim(ymin, ymin + (ymax - ymin) / clear_fraction)
+    # Omit ticks too close to a shared border rather than spacing the frames apart.
+    for idx, ax in enumerate(axes):
+        lo, hi = ax.get_ylim()
+#        margin = .095 * (hi - lo)
+        margin = .020 * (hi - lo)
+        lower = lo + (margin if idx < len(axes) - 1 else 0)
+        upper = hi - (margin if idx > 0 else 0)
+        ticks = [t for t in ax.get_yticks() if lower <= t <= upper]
+        if len(ticks) >= 2:
+            ax.set_yticks(ticks)
     for extension in ("pdf", "png"):
         fig.savefig(output.with_suffix(f".{extension}"), dpi=180, bbox_inches="tight")
     plt.close(fig)
