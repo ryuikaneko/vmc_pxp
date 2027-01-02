@@ -70,6 +70,11 @@ def main():
     for i,ax in enumerate(axes):
         ax.tick_params(direction="in",top=True,right=True,length=4,width=1.2,
                        pad=4,labelbottom=(i==len(axes)-1))
+        ax.text(0.010, (0.72, 0.85)[i], ("(a)", "(b)")[i],
+            transform=ax.transAxes, ha="left", va="top",
+            fontsize=24, zorder=10)
+    if not a.absolute:
+        axes[-1].set_xlim(-150, 2150)
     fig.align_ylabels(axes)
     axes[-1].set_xlabel("SR iteration" if a.absolute else "Additional iterations")
     handles,labels=axes[0].get_legend_handles_labels()
